@@ -1,0 +1,29 @@
+# Шаг 3: открытие LUKS + mkfs.ext4 + mount + запись данных
+
+$ echo -n 'TestLUKS123' | sudo cryptsetup open /dev/loop20 secure_vol
+$ ls -la /dev/mapper/secure_vol
+lrwxrwxrwx 1 root root 7 Apr 21 16:57 /dev/mapper/secure_vol -> ../dm-0
+
+$ sudo mkfs.ext4 -L secure_data /dev/mapper/secure_vol
+mke2fs 1.47.0 (5-Feb-2023)
+Creating filesystem with 21504 4k blocks and 21504 inodes
+Allocating group tables: done
+Writing inode tables: done
+Creating journal (1024 blocks): done
+Writing superblocks and filesystem accounting information: done
+
+$ sudo mkdir -p /mnt/secure_data && sudo mount /dev/mapper/secure_vol /mnt/secure_data
+$ df -h /mnt/secure_data
+Filesystem              Size  Used Avail Use% Mounted on
+/dev/mapper/secure_vol   75M   24K   69M   1% /mnt/secure_data
+
+$ echo 'Очень секретная информация в LUKS-контейнере' | sudo tee /mnt/secure_data/secret.txt
+Очень секретная информация в LUKS-контейнере
+
+$ sudo ls -la /mnt/secure_data/
+total 32
+drwxr-xr-x 4 root root  4096 Apr 21 16:57 .
+drwxr-xr-x 4 root root  4096 Apr 21 16:57 ..
+drwxr-xr-x 2 root root  4096 Apr 21 16:57 keys
+drwx------ 2 root root 16384 Apr 21 16:57 lost+found
+-rw-r--r-- 1 root root    80 Apr 21 16:57 secret.txt

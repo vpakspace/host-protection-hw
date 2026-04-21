@@ -1,0 +1,20 @@
+/home/cryptouser
+total 76
+drwx------ 2 cryptouser cryptouser 4096 Apr 21 16:53 .
+drwxr-xr-x 6 root       root       4096 Apr 21 16:54 ..
+-rw-r--r-- 1 cryptouser cryptouser  220 Apr 21 16:53 .bash_logout
+-rw-r--r-- 1 cryptouser cryptouser 3771 Apr 21 16:53 .bashrc
+lrwxrwxrwx 1 cryptouser cryptouser   36 Apr 21 16:54 .ecryptfs -> /home/.ecryptfs/cryptouser/.ecryptfs
+-rw-rw-r-- 1 cryptouser cryptouser   16 Apr 21 16:53 passwords.txt
+lrwxrwxrwx 1 cryptouser cryptouser   35 Apr 21 16:54 .Private -> /home/.ecryptfs/cryptouser/.Private
+-rw-r--r-- 1 cryptouser cryptouser  807 Apr 21 16:53 .profile
+-rw-rw-r-- 1 cryptouser cryptouser   61 Apr 21 16:53 secret.txt
+
+=== secret.txt ===
+Secret plain text: банковский счёт N:1234-5678
+
+=== passwords.txt ===
+Top secret data
+
+=== mount ===
+/home/.ecryptfs/cryptouser/.Private on /home/cryptouser type ecryptfs (rw,nosuid,nodev,relatime,ecryptfs_fnek_sig=9c78e7408cfd0cd1,ecryptfs_sig=f0083a7166d3003b,ecryptfs_cipher=aes,ecryptfs_key_bytes=16,ecryptfs_unlink_sigs)

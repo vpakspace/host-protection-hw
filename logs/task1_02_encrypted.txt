@@ -1,0 +1,28 @@
+# После шифрования: содержимое /home/.ecryptfs/cryptouser/.Private/
+$ sudo ls -la /home/.ecryptfs/cryptouser/.Private/
+total 76
+drwx------ 2 cryptouser cryptouser  4096 Apr 21 16:53 .
+drwxr-xr-x 4 cryptouser cryptouser  4096 Apr 21 16:54 ..
+lrwxrwxrwx 1 cryptouser cryptouser   124 Apr 21 16:54 ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNH8LtLfxhzx0-rM7I0Mnd5tE-- -> ECRYPTFS_FNEK_ENCRYPTED.FYaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNH44cRaE4kuONE0Zqcyqr4fdVoHuLHCdWHdxOSXSS884gL4U5e5G6a9ntbPb0RVyi7
+-rw-r--r-- 1 cryptouser cryptouser 12288 Apr 21 16:53 ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHAikPNMn0Ot4rD1SSa5dWD---
+-rw-r--r-- 1 cryptouser cryptouser 12288 Apr 21 16:53 ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHAsS2mLn1BhkD7Y2DXqrtQk--
+lrwxrwxrwx 1 cryptouser cryptouser   124 Apr 21 16:54 ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHE8vgO6s.v7fv5zVFKxFJkU-- -> ECRYPTFS_FNEK_ENCRYPTED.FYaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHnh3wzEVtsQtocje5E0dEJfFC89gLcesys5VxLQca5H3-9uM..D8uJkPf2wcej9Z8
+-rw-rw-r-- 1 cryptouser cryptouser 12288 Apr 21 16:53 ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHf1prlm6LPK9Hyl0TRHBKq---
+-rw-rw-r-- 1 cryptouser cryptouser 12288 Apr 21 16:53 ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHlaht4E4JGtdl7sWOu1aJEk--
+-rw-r--r-- 1 cryptouser cryptouser 12288 Apr 21 16:53 ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHnz7iqGft9HdOwLXxgsXrLE--
+
+# Попытка прочитать зашифрованный файл напрямую (без mount):
+$ sudo cat /home/.ecryptfs/cryptouser/.Private/ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHf1prlm6LPK9Hyl0TRHBKq-- | head -c 200 | xxd | head -5
+# Попытка прочитать зашифрованный файл без mount — содержимое нечитаемо:
+$ sudo xxd "/home/.ecryptfs/cryptouser/.Private/ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHf1prlm6LPK9Hyl0TRHBKq---" | head -6
+00000000: 0000 0000 0000 003d e56b 12d0 d9ea a525  .......=.k.....%
+00000010: 0300 000a 0000 1000 0002 8c1d 0407 0301  ................
+00000020: 0011 2233 4455 6677 602b e127 d1e4 3d30  .."3DUfw`+.'..=0
+00000030: 0a66 8804 18aa e246 8eed 1662 085f 434f  .f.....F...b._CO
+00000040: 4e53 4f4c 4500 0000 00f0 083a 7166 d300  NSOLE......:qf..
+00000050: 3b00 0000 0000 0000 0000 0000 0000 0000  ;...............
+...
+
+# Размер: 12288 байт (eCryptfs header + padding) вместо исходных 61 байт
+$ sudo stat -c 'Size: %s bytes' "/home/.ecryptfs/cryptouser/.Private/ECRYPTFS_FNEK_ENCRYPTED.FWaQSCR-XDoAoESZGZCm.Z4sVHYQ7DGswFNHf1prlm6LPK9Hyl0TRHBKq---"
+Size: 12288 bytes

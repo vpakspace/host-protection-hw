@@ -1,0 +1,15 @@
+# Шаг 1: создание контейнера 100 МБ и loop-устройства
+
+$ dd if=/dev/zero of=/tmp/luks_volume.img bs=1M count=100
+100+0 records in
+100+0 records out
+104857600 bytes (105 MB, 100 MiB) copied, 0.163447 s, 642 MB/s
+
+$ ls -lh /tmp/luks_volume.img
+-rw-rw-r-- 1 vladspace vladspace 100M Apr 21 16:56 /tmp/luks_volume.img
+
+$ sudo losetup -f --show /tmp/luks_volume.img
+/dev/loop20
+
+$ sudo losetup -a | grep luks_volume
+/dev/loop20: [2050]:1735938 (/tmp/luks_volume.img)

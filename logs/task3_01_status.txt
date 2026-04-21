@@ -1,0 +1,19 @@
+# Шаг 1: установка apparmor-utils и проверка текущего статуса
+
+$ sudo apt install -y apparmor-utils apparmor-profiles
+... (пакеты установлены)
+
+$ which aa-genprof aa-complain aa-enforce aa-disable
+/usr/sbin/aa-genprof
+/usr/sbin/aa-complain
+/usr/sbin/aa-enforce
+/usr/sbin/aa-disable
+
+$ sudo aa-status | head -6
+apparmor module is loaded.
+193 profiles are loaded.
+96 profiles are in enforce mode.
+   /snap/snapd/25935/usr/lib/snapd/snap-confine
+   /usr/bin/evince
+   /usr/bin/man
+   ...

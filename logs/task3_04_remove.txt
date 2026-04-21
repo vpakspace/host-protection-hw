@@ -1,0 +1,31 @@
+# Шаг 4: отключение профиля и всей службы AppArmor
+
+$ sudo aa-disable /tmp/read_hosts.sh
+Disabling /tmp/read_hosts.sh.
+
+$ sudo rm -f /etc/apparmor.d/disable/tmp.read_hosts.sh /etc/apparmor.d/tmp.read_hosts.sh
+
+# Остановка службы AppArmor
+$ sudo systemctl stop apparmor.service
+$ sudo systemctl disable apparmor.service
+Synchronizing state of apparmor.service with SysV service script...
+Executing: /usr/lib/systemd/systemd-sysv-install disable apparmor
+Removed "/etc/systemd/system/sysinit.target.wants/apparmor.service".
+
+$ sudo systemctl is-active apparmor.service
+inactive
+$ sudo systemctl is-enabled apparmor.service
+disabled
+
+# Выгрузка всех профилей AppArmor из ядра
+$ sudo aa-teardown
+$ sudo aa-status | head -4
+apparmor module is loaded.
+92 profiles are loaded.
+0 profiles are in enforce mode.
+0 profiles are in complain mode.
+
+# Полное удаление пакетов (как альтернативный способ):
+#   sudo apt purge -y apparmor apparmor-utils apparmor-profiles
+# В этой ДЗ использован штатный вариант — stop/disable + aa-teardown,
+# чтобы не ломать зависимые сервисы (cupsd, evince, snapd).

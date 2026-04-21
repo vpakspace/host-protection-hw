@@ -1,0 +1,16 @@
+# До шифрования: содержимое /home/cryptouser.J6H13iKo (backup до миграции)
+$ sudo ls -la /home/cryptouser.J6H13iKo/
+total 28
+drwx------ 2 cryptouser cryptouser 4096 Apr 21 16:53 .
+drwxr-xr-x 6 root       root       4096 Apr 21 16:54 ..
+-rw-r--r-- 1 cryptouser cryptouser  220 Apr 21 16:53 .bash_logout
+-rw-r--r-- 1 cryptouser cryptouser 3771 Apr 21 16:53 .bashrc
+-rw-rw-r-- 1 cryptouser cryptouser   16 Apr 21 16:53 passwords.txt
+-rw-r--r-- 1 cryptouser cryptouser  807 Apr 21 16:53 .profile
+-rw-rw-r-- 1 cryptouser cryptouser   61 Apr 21 16:53 secret.txt
+
+$ sudo cat /home/cryptouser.J6H13iKo/secret.txt
+Secret plain text: банковский счёт N:1234-5678
+
+$ sudo cat /home/cryptouser.J6H13iKo/passwords.txt
+Top secret data

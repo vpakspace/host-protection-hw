@@ -1,0 +1,46 @@
+# Шаг 2: создание тестовой программы и профиля
+
+$ cat /tmp/read_hosts.sh
+#!/bin/bash
+echo "=== /etc/hosts contents ==="
+cat /etc/hosts
+echo "=== /etc/passwd first line ==="
+head -1 /etc/passwd
+echo "=== Home listing ==="
+ls /root 2>/dev/null || echo '(no access to /root)'
+
+# Запуск БЕЗ AppArmor-профиля — всё доступно
+$ sudo /tmp/read_hosts.sh
+=== /etc/hosts contents ===
+127.0.0.1 localhost
+127.0.1.1 vladspace-VirtualBox
+...
+=== /etc/passwd first line ===
+root:x:0:0:root:/root:/bin/bash
+=== Home listing ===
+snap
+
+# Создаём профиль /etc/apparmor.d/tmp.read_hosts.sh
+$ sudo cat /etc/apparmor.d/tmp.read_hosts.sh
+abi <abi/3.0>,
+
+include <tunables/global>
+
+/tmp/read_hosts.sh {
+  include <abstractions/base>
+  include <abstractions/bash>
+
+  /tmp/read_hosts.sh r,
+  /bin/bash ix,
+  /usr/bin/bash ix,
+  /usr/bin/cat mrix,
+  /usr/bin/head mrix,
+  /usr/bin/ls mrix,
+  /usr/bin/echo mrix,
+
+  /etc/hosts r,
+
+  deny /etc/passwd r,
+  deny /root/** r,
+  deny /root/ r,
+}

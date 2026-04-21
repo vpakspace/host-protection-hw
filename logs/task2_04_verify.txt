@@ -1,0 +1,24 @@
+# Шаг 4: закрытие LUKS и проверка шифрования raw-данных
+
+$ sudo umount /mnt/secure_data
+$ sudo cryptsetup close secure_vol
+$ ls /dev/mapper/
+control
+
+# Заголовок LUKS: magic-строка 'LUKS' в начале контейнера
+$ sudo xxd -l 16 /dev/loop20
+00000000: 4c55 4b53 babe 0002 0000 0000 0000 4000  LUKS..........@.
+
+# Область данных — случайный шум (AES-XTS), ключ нужен для расшифровки
+$ sudo dd if=/dev/loop20 bs=512 count=4 skip=40000 | xxd | head -8
+00000000: 41d4 5197 e3d2 48ea 4494 6564 6319 999d  A.Q...H.D.edc...
+00000010: 84fb a65a c72e 7be9 3ca6 eab0 1f44 ad6c  ...Z..{.<....D.l
+00000020: 807a 2345 0801 d020 000d b02c 0264 8d65  .z#E... ...,.d.e
+00000030: a658 5aca b613 b7da a5a4 f2c2 8ad9 21d5  .XZ...........!.
+00000040: 3629 5269 df72 62d1 e637 3654 0473 fc8f  6)Ri.rb..76T.s..
+00000050: 6011 0731 be80 f82b f820 19e3 b88a 3660  `..1...+. ....6`
+00000060: d0a6 ec43 a837 9968 5a74 d28a 6c00 2c4b  ...C.7.hZt..l.,K
+00000070: aa35 d55c 5d7d e774 3605 da2c d1e2 7f4b  .5.\]}.t6..,...K
+
+# Попытка прочитать через grep без ключа — никаких осмысленных данных:
+$ sudo strings /dev/loop20 | grep -i 'secret\|private' | head -5

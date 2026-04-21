@@ -1,0 +1,39 @@
+# Шаг 2: форматирование раздела /dev/loop20 в LUKS2
+
+$ echo -n 'TestLUKS123' | sudo cryptsetup luksFormat --type luks2 --batch-mode /dev/loop20
+(batch-mode: без интерактивного подтверждения YES)
+
+$ sudo cryptsetup luksDump /dev/loop20
+LUKS header information
+Version:       	2
+Epoch:         	3
+Metadata area: 	16384 [bytes]
+Keyslots area: 	16744448 [bytes]
+UUID:          	3db28a39-6fa4-46ad-9e05-a643977eab13
+Label:         	(no label)
+Subsystem:     	(no subsystem)
+Flags:       	(no flags)
+
+Data segments:
+  0: crypt
+	offset: 16777216 [bytes]
+	length: (whole device)
+	cipher: aes-xts-plain64
+	sector: 512 [bytes]
+
+Keyslots:
+  0: luks2
+	Key:        512 bits
+	Priority:   normal
+	Cipher:     aes-xts-plain64
+	Cipher key: 512 bits
+	PBKDF:      argon2id
+	Time cost:  9
+	Memory:     1048576
+	Threads:    4
+	Salt:       23 53 6b d7 49 6e 45 1a 16 c3 ee 1c 59 d6 e2 63 
+	            d2 e4 17 a2 97 03 f4 cc 16 e8 21 07 31 cb 6c 8b 
+	AF stripes: 4000
+	AF hash:    sha256
+	Area offset:32768 [bytes]
+...

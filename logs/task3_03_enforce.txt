@@ -1,0 +1,22 @@
+# Шаг 3: загрузка профиля в enforce mode и демонстрация ограничений
+
+$ sudo apparmor_parser -r /etc/apparmor.d/tmp.read_hosts.sh
+$ sudo aa-status | grep read_hosts
+   /tmp/read_hosts.sh
+
+# Запуск ПОД профилем — /etc/passwd и /root заблокированы AppArmor'ом:
+$ sudo /tmp/read_hosts.sh
+=== /etc/hosts contents ===
+127.0.0.1 localhost
+127.0.1.1 vladspace-VirtualBox
+...
+=== /etc/passwd first line ===
+head: cannot open '/etc/passwd' for reading: Permission denied
+=== Home listing ===
+(no access to /root)
+
+# Последняя DENIED-запись в kernel audit:
+$ sudo dmesg -T | grep -i 'apparmor.*DENIED.*read_hosts' | tail -1
+[Tue Apr 21 16:59:36 2026] audit: type=1400 audit(...:285): apparmor="DENIED"
+  operation="open" class="file" profile="/tmp/read_hosts.sh" name="/dev/tty"
+  pid=13627 comm="read_hosts.sh" requested_mask="wr" denied_mask="wr"
